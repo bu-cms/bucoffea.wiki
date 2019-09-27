@@ -51,7 +51,7 @@ weights.add('gen', df['Generator_weight'])
 #(...)
 ```
 
-Currently, the weights are added to the Weights object using separate functions defined [here](https://github.com/bu-cms/bucoffea/blob/master/bucoffea/monojet/definitions.py#L536-L584). This has the advantage that the functions can be imported into different processors, which reduces code duplication.
+Currently, the weights are added to the Weights object using separate functions defined [here](https://github.com/bu-cms/bucoffea/blob/master/bucoffea/monojet/definitions.py#L536-L584). This has the advantage that the functions can be imported into different processors, which reduces code duplication. Some corrections, e.g. theory k factors, should only be applied for some of the samples. This is implemented by storing dataset categorization information in the data frame. For example, `df['is_lo_w']` indicates whether or not the dataset corresponds to LO W, `df['is_lo_z']` is the same for Z, etc. These category identifiers are defined at run time in the processor.
 
 ## Adding new scale factors
 
@@ -59,6 +59,6 @@ Based on the information given above, the workflow should be clear:
 
 1. Add the ROOT file with the corrections to an appropriate directory in the repository.
 2. Define the scale factor in the configuration file.
-3. Access your new weight in the processor and add it to the Weights object, either in an existing function, in a new function, or just in the body of your processor.
+3. Access your new weight in the processor and add it to the Weights object, either in an existing function, in a new function, or just in the body of your processor. If your new correction should be applied only to some datasets, remember to check the dataset name / type before applying. 
 
 Be careful about the input variables you pass into the evaluator object. Especially for 2-dimensional scale factors you should watch out that you pass the inputs in the right order (x first, then y), otherwise you will get nonsensical results. When adding a new weight, always make a plot before and after adding the weight, so that you can see what effect the weight has. It is generally good practice to save these plots for later reference.
