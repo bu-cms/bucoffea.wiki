@@ -6,7 +6,7 @@ The implementation relies on two steps.
 
 ## 1. Defining scale factor inputs in the configuration file
 
-The configuration file is used to separate specific cut values, input files, etc, from the physics logic, which is implemented in the processors. Scale factors are defined in the `sf` section of the config file. [Example](https://github.com/bu-cms/bucoffea/blob/master/bucoffea/config/monojet.yaml#L86-L88):
+The configuration file is used to separate specific cut values, input files, etc, from the physics logic, which is implemented in the processors. For general information on this topic, have a look at the [configuration wiki page](https://github.com/bu-cms/bucoffea/wiki/Configuration-files). Scale factors are defined in the `sf` section of the config file. [Example](https://github.com/bu-cms/bucoffea/blob/master/bucoffea/config/monojet.yaml#L86-L88):
 
 ```yaml
 default:
