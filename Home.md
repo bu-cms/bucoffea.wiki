@@ -1,1 +1,1 @@
-Welcome to the bucoffea wiki!
+This wiki is meant to collect all information necessary for running the analyses in this repository, as well as developing the code, doing physics studies, etc.
