@@ -52,3 +52,7 @@ histo = acc['recoil']
 histo.load('recoil')
 histo = acc['recoil']
 ```
+
+## Plotting
+
+All changes have been propagated to `stack_plot.py` and `lo_vs_nlo.py`, so check these out for hints on how to manage the plotting migration.
