@@ -35,7 +35,7 @@ Once everything has been merged, the user can access the merged outputs using a 
 ```python
 from klepto.archives import dir_archive
 acc = dir_archive(
-                  indir,
+                  './path/to/output/directory', # Same as the -o argument to bumerge
                   serialized=True,
                   compression=0,
                   memsize=1e3,
