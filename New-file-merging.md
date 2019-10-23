@@ -43,6 +43,8 @@ acc = dir_archive(
 ```
 
 The only significant difference to before is that the user now has to **explicitly load the keys before access**
+Once loaded, the copy in memory is independent from the copy on disk. Applying operations like rebinning or dataset merging can be applied to the copy in memory. Note that if `load` is called again, the copy in memory is replaced by the copy from disk, thus erasing any changes made to the working copy. 
+
 
 ```python
 # Gives a KeyError:
