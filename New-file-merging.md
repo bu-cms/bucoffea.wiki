@@ -51,7 +51,7 @@ Once loaded, the copy in memory is independent from the copy on disk. Applying o
 histo = acc['recoil']
 
 # Instead:
-histo.load('recoil')
+acc.load('recoil')
 histo = acc['recoil']
 ```
 
