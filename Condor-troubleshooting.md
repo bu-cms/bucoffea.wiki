@@ -24,6 +24,6 @@ where `SCHEDULER` is the scheduler your jobs run on, e.g. `lpcschedd1.fnal.gov` 
 
 Generally, we want to avoid requesting more memory than the default 2100 MB, since higher requests lead to longer wait times for a job slot. You can reduce the memory consumption of your jobs in two ways:
 
-1. Don't save as much stuff. Try to minimize your histograms, calculations, etc, to what you really need.
+1. Don't save as much stuff. Try to minimize your histograms, calculations, etc, to what you really need. If you need extra histograms, regions, etc. for a specific study, either store that code in a separate branch or implement a configuration switch that allows you to turn off the creation of these extra objects by default.
 
 2. Process fewer events in one go. This can be accomplished by changing the `chunksize` parameter in the [`do_worker` ](https://github.com/bu-cms/bucoffea/blob/70aec834ae42bf87e371e01c33d3bd770c5cc692/bucoffea/execute/buexec#L86) function. This parameter controls how many events are processed as a contiguous set, so lower values mean lower memory consumption. At the same time, lower values result in overall slower execution, so we want this value to remain as high as we can afford. 
