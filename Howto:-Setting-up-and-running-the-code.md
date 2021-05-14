@@ -13,9 +13,18 @@ source /cvmfs/sft.cern.ch/lcg/views/LCG_95apython3/x86_64-centos7-gcc8-opt/setup
 ENVNAME="bucoffeaenv"
 python -m venv ${ENVNAME}
 source ${ENVNAME}/bin/activate
+export PYTHONPATH=${ENVNAME}/lib/python3.6/site-packages:$PYTHONPATH
 ```
 
 You can leave the environment by typing `deactivate`. You can later reactivate it by sourcing the `activate` script shown above.
+
+It is useful to save this script into a "env.sh" to conveniently set up the environment every time:
+```
+source /cvmfs/sft.cern.ch/lcg/views/LCG_95apython3/x86_64-centos7-gcc8-opt/setup.sh
+ENVNAME="bucoffeaenv"
+source ${ENVNAME}/bin/activate
+export PYTHONPATH=${ENVNAME}/lib/python3.6/site-packages:$PYTHONPATH
+```
 
 ### Package installation
 This package is installable via pip. For most purposes, you will want to check out a local copy of the repository and then install from that copy after activating your virtual environment.
@@ -23,6 +32,7 @@ This package is installable via pip. For most purposes, you will want to check o
 ```
 git clone git@github.com:bu-cms/bucoffea.git
 python -m pip install -e bucoffea
+cd bucoffea
 ```
 
 ## Running an example
