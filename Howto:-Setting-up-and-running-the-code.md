@@ -13,7 +13,7 @@ source /cvmfs/sft.cern.ch/lcg/views/LCG_95apython3/x86_64-centos7-gcc8-opt/setup
 ENVNAME="bucoffeaenv"
 python -m venv ${ENVNAME}
 source ${ENVNAME}/bin/activate
-export PYTHONPATH=${ENVNAME}/lib/python3.6/site-packages:$PYTHONPATH
+export PYTHONPATH=${PWD}/${ENVNAME}/lib/python3.6/site-packages:$PYTHONPATH
 ```
 
 You can leave the environment by typing `deactivate`. You can later reactivate it by sourcing the `activate` script shown above.
