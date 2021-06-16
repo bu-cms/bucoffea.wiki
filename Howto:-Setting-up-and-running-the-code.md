@@ -32,6 +32,8 @@ This package is installable via pip. For most purposes, you will want to check o
 ```
 git clone git@github.com:bu-cms/bucoffea.git
 python -m pip install -e bucoffea
+pip install matplotlib==3.1
+pip install mplhep==0.1.5
 cd bucoffea
 ```
 
