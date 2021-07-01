@@ -53,10 +53,16 @@ Have a look at the code to see how this works under the hood. Also check out the
 
 ### Just over a few files
 
-Check out the `./scripts/run_quick_monojet.py` script to see how to quickly run over a few handpicked files, which may be useful for testing. The output will be saved in a file named `monojet_${dataset}.coffea` depending on the name of the dataset you ran over. If you want to look at a few simple histogram plots, you can run a simple plotter with your output:
+Check out the `./scripts/run_quick.py` script to see how to quickly run over a few handpicked files, which may be useful for testing:
 
+```bash
+./scripts/run_quick.py monojet
 ```
-./scripts/print_plots.py monojet_${dataset}.coffea
+
+ The output will be saved in a file named `monojet_${dataset}.coffea` depending on the name of the dataset you ran over. If you want to look at a few simple histogram plots, you can run a simple plotter with your output:
+
+```bash
+./scripts/print_plots.py monojet_${dataset}.coffea --region '.*'
 ```
 
 You can check out the code in the script to see how it's done.
@@ -64,7 +70,7 @@ You can check out the code in the script to see how it's done.
 
 #### Using large data sets
 
-Currently, HTCondor submission is used to run over large numbers of input files. The submission is implemented in the `execute.py` script.
+Currently, HTCondor submission is used to run over large numbers of input files. The submission is implemented in the `execute/buexec` script.
 To get the idea, you run a test job to process some of the SingleMuon data:
 
 ```bash
